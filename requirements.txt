@@ -10,5 +10,6 @@ catboost
 xgboost
 FastAPI
 Flask
+dill
 
 -e .
