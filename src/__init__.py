@@ -1,2 +1,1 @@
-import pandas
-import numpy as np
+"""Student exam performance prediction package."""

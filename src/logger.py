@@ -1,12 +1,14 @@
 import logging
 import os
 from datetime import datetime
+from pathlib import Path
 
 LOG_FILE = f"{datetime.now().strftime('%m_%d_%Y_%H_%M_%S')}.log"
-logs_path = os.path.join(os.getcwd(), "logs", LOG_FILE)
-os.makedirs(logs_path, exist_ok=True)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+LOGS_DIR = Path(os.environ.get("MLPROJECT_LOG_DIR", str(REPO_ROOT / "logs")))
+LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
-LOG_FILE_PATH = os.path.join(logs_path, LOG_FILE)
+LOG_FILE_PATH = str(LOGS_DIR / LOG_FILE)
 
 logging.basicConfig(
     filename=LOG_FILE_PATH,

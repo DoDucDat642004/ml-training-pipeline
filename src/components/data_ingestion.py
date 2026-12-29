@@ -39,15 +39,16 @@ class DataIngestion:
                 self.ingestion_config.test_data_path
             )
         except Exception as e:
-            raise CustomException(e, sys)
+            raise CustomException(e, sys) from e
 
 if __name__ == "__main__":
     from src.components.model_trainer import ModelTrainer
 
     obj = DataIngestion()
     train_data, test_data = obj.initiate_data_ingestion()
-    print(train_data, test_data)
+    logging.info("Data splits written to %s and %s", train_data, test_data)
     data_transformation = DataTransformation()
     train_arr, test_arr, _ = data_transformation.initiate_data_transformation(train_data, test_data)
     model_trainer = ModelTrainer()
-    print(model_trainer.initiate_model_trainer(train_arr, test_arr))
+    r2 = model_trainer.initiate_model_trainer(train_arr, test_arr)
+    logging.info("Trained best model R2 score: %.4f", r2)

@@ -149,7 +149,10 @@
           </div>
         </form>
 
-        {% if results %}
+        {% if error_message %}
+        <div class="alert alert-danger mt-3" role="alert">{{ error_message }}</div>
+        {% endif %}
+        {% if results is not none %}
         <div class="prediction-result shadow-sm">
           <h4 class="mb-0">Predicted Score: <strong>{{ results }}</strong></h4>
         </div>

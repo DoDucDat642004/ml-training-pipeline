@@ -1,15 +1,10 @@
-pandas
-numpy
-seaborn
-pandas
-numpy
-seaborn
-matplotlib
-scikit-learn
-catboost
-xgboost
-FastAPI
-Flask
-dill
-
+pandas>=2.2,<3
+numpy>=1.26,<3
+seaborn>=0.13,<1
+matplotlib>=3.8,<4
+scikit-learn>=1.5,<2
+catboost>=1.2,<2
+xgboost>=2.0,<4
+Flask>=3.0,<4
+dill>=0.3.8,<1
 -e .
